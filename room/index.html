@@ -202,7 +202,7 @@ function post(data, cb){
 }
 function send(){
   var b = $('sendBtn'); b.disabled = true; b.textContent = '보내는 중...';
-  post({kind:'room', phone:S.phone, live:false, room:true, loss:S.loss || '', agree:true, src:(P.src ? 'room-' + P.src : 'room').slice(0,40), test:P.test, device:device(), hp:$('hp').value}, function(r){
+  post({kind:'recovery', phone:S.phone, loss:S.loss || '', agree:true, src:P.src, test:P.test, device:device(), hp:$('hp').value}, function(r){
     if (r && r.ok) {
       go(5); loadStats();
     } else { b.disabled = false; b.textContent = '동의하고 신청하기'; $('e4').textContent = '잠시 후 다시 눌러 주세요.'; }
