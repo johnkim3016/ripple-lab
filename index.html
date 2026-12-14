@@ -89,6 +89,17 @@ input::placeholder,textarea::placeholder{color:#55618a}
 .ghost{display:block;width:100%;background:none;border:1px solid #3a4a7a;color:#d6dbe8;border-radius:14px;padding:16px;font-size:16.5px;font-family:inherit;cursor:pointer;margin-top:10px}
 .endtxt{font-size:18px;line-height:1.8;color:#d6dbe8;word-break:keep-all;margin-bottom:22px}
 .endtxt b{color:#f2cc4f}
+
+.cafe{width:100%;background:linear-gradient(180deg,#0f2a1a,#0b1d14);border:1.5px solid #03c75a;border-radius:16px;padding:16px;margin:0 0 18px;text-align:left}
+.cafe .t1{font-size:14px;color:#7fe0a6;font-weight:700;margin-bottom:4px}
+.cafe .t2{font-size:20px;font-weight:900;color:#fff;margin-bottom:8px}
+.cafe .addr{display:flex;align-items:center;gap:8px;background:#06130d;border:1px solid #1e5a37;border-radius:10px;padding:10px 12px;font-size:17px;color:#e9fff2;font-weight:700;word-break:break-all}
+.cafe .addr span{flex:1}
+.cafe .cp{flex:none;background:#03c75a;color:#fff;border:none;border-radius:8px;padding:7px 11px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+.cafe .go{display:block;width:100%;margin-top:10px;background:#03c75a;color:#fff;border:none;border-radius:12px;padding:15px;font-size:18px;font-weight:900;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none}
+.cafe .s{font-size:14px;color:#a9cdb8;margin-top:8px;line-height:1.6;word-break:keep-all}
+.noBig{font-size:46px;color:#f2cc4f;font-weight:900;margin:2px 0 6px}
+.opt small{opacity:.75;font-size:14.5px}
 </style></head>
 <body><div class="wrap">
 <div class="top" id="bar"><i id="barfill"></i></div>
@@ -114,22 +125,30 @@ input::placeholder,textarea::placeholder{color:#55618a}
       <li><span class="f bh">세고</span><span class="t">모인 인원과 XRP 총수량을 매번 함께 공개</span></li>
       <li><span class="f bh">말한다</span><span class="t">10만 명의 숫자로 리플사에 목소리를 전달</span></li>
     </ul>
-    <p><b>참여하시면서 함께 고르실 수 있습니다.</b><br>· 2차 리플사 공개서한 함께하기<br>· 리플 손실 복구방 신청하기</p>
-    <p>참여하신 분은 네이버 카페 「김도준 투자연구소」에서 홀더끼리 정보를 나누고, 10만 명까지 함께 세어 갑니다.<br>공개하는 것은 인원과 XRP 총수량 숫자뿐입니다. 성함과 연락처는 절대 공개하지 않고 제3자에게 주지 않습니다.</p>
+    <p><b>참여하시면서 함께 고르실 수 있습니다.</b><br>· 2차 리플사 공개서한 함께하기<br>· 리플 손실 복구방 신청하기<br>· 네이버 카페 「김도준 투자연구소」 함께하기<br>· 라이브 소식 받기</p>
+    <p>공개하는 것은 인원과 XRP 총수량 숫자뿐입니다. 성함과 연락처는 절대 공개하지 않고 제3자에게 주지 않습니다.</p>
     <div class="notes">
-      <p>※ 이미 신청하신 분(2차 공개서한·심훈의 코인TV 신청 포함)은 다시 신청하지 말아 주십시오. 같은 분이 두 번 적히면 숫자의 신뢰가 깨집니다.</p>
+      <p>※ 이미 2차 공개서한이나 손실 복구방을 신청하신 분은 10만 홀더 명부에 이미 올라가 있습니다. 같은 번호로 다시 신청하시면 원래 번호를 그대로 알려 드립니다.</p>
       <p>※ 투자 권유가 아니며, 투자 판단과 책임은 본인에게 있습니다.</p>
     </div>
   </div>
+  <div class="cafe">
+    <div class="t1">네이버 카페</div>
+    <div class="t2">김도준 투자연구소</div>
+    <div class="addr"><span>cafe.naver.com/kimdojunlab</span><button class="cp" onclick="copyCafe(this)">복사</button></div>
+    <a class="go" href="https://cafe.naver.com/kimdojunlab" target="_top" rel="noopener">카페로 가기</a>
+    <div class="s">10만 홀더가 모이는 집입니다. 명부에 오르신 뒤 가입인사 한 줄 남겨 주세요.</div>
+  </div>
   <div class="band bh">10만 홀더의 힘을 보여줍시다!</div>
   <div class="sticky"><button class="btn red" style="width:100%" onclick="startForm()">10만 홀더 참여하기</button></div>
-  <p class="meta">질문 9개 · 1분이면 충분해요</p>
+  <p class="meta">30초면 끝나요</p>
 </section>
 
 <section class="screen" id="s1">
-  <p class="num">1 → 9</p>
-  <h2>성함 *</h2>
-  <input type="text" id="name" maxlength="20" placeholder="여기에 입력하세요" autocomplete="name">
+  <p class="num">1 → 5</p>
+  <h2>휴대폰 번호 *</h2>
+  <p class="hint">한 번호에 홀더 번호 하나가 나갑니다.</p>
+  <input type="tel" id="phone" maxlength="13" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel">
   <input class="hp" type="text" id="hp" tabindex="-1" autocomplete="off">
   <p class="err" id="e1"></p>
   <p class="enter">Enter ↵</p>
@@ -137,35 +156,17 @@ input::placeholder,textarea::placeholder{color:#55618a}
 </section>
 
 <section class="screen" id="s2">
-  <p class="num">2 → 9</p>
-  <h2>이메일 *</h2>
-  <input type="email" id="email" maxlength="80" placeholder="example@naver.com" autocomplete="email" inputmode="email">
+  <p class="num">2 → 5</p>
+  <h2>보유하신 XRP 수량(개) *</h2>
+  <p class="hint">대략적인 수량도 괜찮습니다. 전체 합계만 공개하고, 개인별 수량은 공개하지 않습니다.</p>
+  <input type="text" id="xrp" maxlength="16" placeholder="숫자만 입력" inputmode="numeric" autocomplete="off">
   <p class="err" id="e2"></p>
   <p class="enter">Enter ↵</p>
   <div class="btns"><button class="back" onclick="go(1)">←</button><button class="btn" onclick="next2()">다음</button></div>
 </section>
 
 <section class="screen" id="s3">
-  <p class="num">3 → 9</p>
-  <h2>전화번호 *</h2>
-  <input type="tel" id="phone" maxlength="13" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel">
-  <p class="err" id="e3"></p>
-  <p class="enter">Enter ↵</p>
-  <div class="btns"><button class="back" onclick="go(2)">←</button><button class="btn" onclick="next3()">다음</button></div>
-</section>
-
-<section class="screen" id="s4">
-  <p class="num">4 → 9</p>
-  <h2>보유하신 XRP 수량(개) *</h2>
-  <p class="hint">대략적인 수량도 괜찮습니다. 전체 합계만 공개하고, 개인별 수량은 공개하지 않습니다.</p>
-  <input type="text" id="xrp" maxlength="16" placeholder="숫자만 입력" inputmode="numeric" autocomplete="off">
-  <p class="err" id="e4"></p>
-  <p class="enter">Enter ↵</p>
-  <div class="btns"><button class="back" onclick="go(3)">←</button><button class="btn" onclick="next4()">다음</button></div>
-</section>
-
-<section class="screen" id="s5">
-  <p class="num">5 → 9</p>
+  <p class="num">3 → 5</p>
   <h2>어디서 보고 오셨나요? *</h2>
   <button class="opt" data-v="유튜브 리플연구소" onclick="pickOrigin(this)"><span class="k">A</span><span>유튜브 리플연구소</span></button>
   <button class="opt" data-v="유튜브 주식차트 김싸부" onclick="pickOrigin(this)"><span class="k">B</span><span>유튜브 주식차트 김싸부</span></button>
@@ -174,236 +175,157 @@ input::placeholder,textarea::placeholder{color:#55618a}
   <button class="opt" data-v="인스타그램" onclick="pickOrigin(this)"><span class="k">E</span><span>인스타그램</span></button>
   <button class="opt" data-v="지인 소개" onclick="pickOrigin(this)"><span class="k">F</span><span>지인 소개</span></button>
   <button class="opt" data-v="기타" onclick="pickOrigin(this)"><span class="k">G</span><span>기타</span></button>
-  <p class="err" id="e5"></p>
-  <div class="btns"><button class="back" onclick="go(4)">←</button><button class="btn" id="n5" onclick="next5()" disabled>다음</button></div>
+  <p class="err" id="e3"></p>
+  <div class="btns"><button class="back" onclick="go(2)">←</button><button class="btn" id="n3" onclick="next3()" disabled>다음</button></div>
 </section>
 
-<section class="screen" id="s6">
-  <p class="num">6 → 9</p>
-  <h2>중복 신청 확인 *</h2>
-  <button class="opt" id="dupOpt" onclick="pickDup(this)"><span class="k">✓</span><span>처음 신청합니다. (이 페이지·2차 공개서한·심훈의 코인TV에서 신청한 적이 없습니다.)</span></button>
-  <p class="err" id="e6"></p>
-  <div class="btns"><button class="back" onclick="go(5)">←</button><button class="btn" id="n6" onclick="next6()" disabled>다음</button></div>
-</section>
-
-<section class="screen" id="s7">
-  <p class="num">7 → 9</p>
-  <h2>함께 신청하실 것을 골라 주세요</h2>
-  <p class="hint">여러 개 고르셔도 되고, 고르지 않으셔도 10만 홀더 참여는 그대로 됩니다.</p>
-  <button class="opt" id="optLetter" onclick="toggleLetter(this)"><span class="k">✓</span><span>2차 리플사 공개서한에도 함께합니다<br><small style="opacity:.75">인원과 XRP 총수량 숫자만 서한에 담깁니다</small></span></button>
-  <textarea id="msg" maxlength="1000" placeholder="리플사에 전하고 싶은 한마디 (선택)" style="display:none;margin:4px 0 12px"></textarea>
-  <button class="opt" id="optRoom" onclick="toggleRoom(this)"><span class="k">✓</span><span>리플 손실 복구방도 신청합니다<br><small style="opacity:.75">평단 아래에서 버티고 계신 분, 리플연구소가 직접 연락드립니다</small></span></button>
-  <div id="lossBox" style="display:none;margin-top:4px">
-    <p class="hint" style="margin:6px 0">지금 리플, 평단 대비 어느 정도세요? (선택)</p>
-    <button class="opt loss" data-v="-10% 이내" onclick="pickLoss(this)"><span class="k">A</span><span>-10% 이내</span></button>
-    <button class="opt loss" data-v="-10~30%" onclick="pickLoss(this)"><span class="k">B</span><span>-10 ~ -30%</span></button>
-    <button class="opt loss" data-v="-30~50%" onclick="pickLoss(this)"><span class="k">C</span><span>-30 ~ -50%</span></button>
-    <button class="opt loss" data-v="-50% 넘게" onclick="pickLoss(this)"><span class="k">D</span><span>-50% 넘게</span></button>
-    <button class="opt loss" data-v="잘 모르겠어요" onclick="pickLoss(this)"><span class="k">E</span><span>잘 모르겠어요</span></button>
+<section class="screen" id="s4">
+  <p class="num">4 → 5</p>
+  <h2>함께하실 것을 골라 주세요</h2>
+  <p class="hint">여러 개 고르셔도 되고, 고르지 않으셔도 10만 홀더 명부에는 그대로 오릅니다.</p>
+  <button class="opt" id="oLetter" onclick="tog(this,'letter')"><span class="k">✓</span><span>2차 리플사 공개서한 함께하기<br><small>인원과 XRP 총수량 숫자만 서한에 담깁니다</small></span></button>
+  <div id="letterBox" style="display:none;margin:0 0 14px">
+    <input type="text" id="name" maxlength="20" placeholder="성함" autocomplete="name" style="font-size:20px">
+    <input type="email" id="email" maxlength="80" placeholder="이메일" autocomplete="email" inputmode="email" style="font-size:20px;margin-top:6px">
+    <textarea id="msg" maxlength="1000" placeholder="리플사에 전하고 싶은 한마디 (선택)" style="margin-top:12px;min-height:90px"></textarea>
   </div>
-  <div class="btns"><button class="back" onclick="go(6)">←</button><button class="btn" onclick="next7()">다음</button></div>
+  <button class="opt" id="oRoom" onclick="tog(this,'room')"><span class="k">✓</span><span>리플 손실 복구방 신청하기<br><small>평단 아래에서 버티고 계신 분, 리플연구소가 직접 연락드립니다</small></span></button>
+  <div id="lossBox" style="display:none;margin:0 0 14px">
+    <p class="hint" style="margin:4px 0 8px">지금 리플, 평단 대비 어느 정도세요? (선택)</p>
+    <button class="opt" data-v="-10% 이내" onclick="pickLoss(this)"><span class="k">A</span><span>-10% 이내</span></button>
+    <button class="opt" data-v="-10~30%" onclick="pickLoss(this)"><span class="k">B</span><span>-10 ~ -30%</span></button>
+    <button class="opt" data-v="-30~50%" onclick="pickLoss(this)"><span class="k">C</span><span>-30 ~ -50%</span></button>
+    <button class="opt" data-v="-50% 넘게" onclick="pickLoss(this)"><span class="k">D</span><span>-50% 넘게</span></button>
+    <button class="opt" data-v="잘 모르겠어요" onclick="pickLoss(this)"><span class="k">E</span><span>잘 모르겠어요</span></button>
+  </div>
+  <button class="opt" id="oClub" onclick="tog(this,'club')"><span class="k">✓</span><span>네이버 카페 「김도준 투자연구소」 함께하기<br><small>cafe.naver.com/kimdojunlab · 신청 뒤 가입 버튼을 드립니다</small></span></button>
+  <button class="opt" id="oLive" onclick="tog(this,'live')"><span class="k">✓</span><span>리플연구소 라이브 소식 받기<br><small>라이브 일정과 10만 홀더 진행 소식을 문자로 받습니다</small></span></button>
+  <p class="err" id="e4"></p>
+  <div class="btns"><button class="back" onclick="go(3)">←</button><button class="btn" onclick="next4()">다음</button></div>
 </section>
 
-<section class="screen" id="s8">
-  <p class="num">8 → 9</p>
+<section class="screen" id="s5">
+  <p class="num">5 → 5</p>
   <h2>개인정보 수집·이용 동의 *</h2>
-  <div class="policy">· 수집 항목: 성함, 이메일, 전화번호, 보유 XRP 수량
-· 목적: 10만 홀더 참여 인원과 수량 집계, 리플연구소의 카페·라이브·서한 안내 연락, 손실 복구방을 고르신 경우 리플연구소의 직접 연락
-· 보유 기간: 목적 달성 후 또는 동의 철회 시 지체 없이 파기
-· 동의를 거부할 수 있으며, 거부하시면 참여 신청이 되지 않습니다.
+  <div class="policy">· 수집 항목: 휴대폰 번호, 보유 XRP 수량, 유입 경로 (2차 공개서한을 고르신 경우 성함·이메일, 손실 복구방을 고르신 경우 손실 구간)
+· 목적: 10만 홀더 명부 작성과 인원·수량 집계, 고르신 항목(2차 공개서한·손실 복구방·카페·라이브 소식)에 대한 리플연구소의 안내 연락
+· 보유 기간: 목적 달성 후 또는 동의 철회 시 지체 없이 파기 (철회 요청: goh3016@gmail.com)
+· 동의를 거부할 수 있으며, 거부하시면 명부에 오르지 않습니다.
 · 성함과 연락처는 리플사를 포함한 제3자에게 제공하지 않습니다.</div>
   <button class="opt" data-v="동의함" onclick="pickAgree(this)"><span class="k">A</span><span>동의함</span></button>
   <button class="opt no" data-v="동의하지 않음" onclick="pickAgree(this)"><span class="k">B</span><span>동의하지 않음</span></button>
-  <p class="err" id="e8"></p>
-  <div class="btns"><button class="back" onclick="go(7)">←</button><button class="btn" id="n8" onclick="next8()" disabled>다음</button></div>
+  <p class="err" id="e5"></p>
+  <div class="btns"><button class="back" onclick="go(4)">←</button><button class="btn red" id="sendBtn" onclick="send()" disabled>10만 홀더 명부에 오르기</button></div>
 </section>
 
-<section class="screen" id="s9">
-  <p class="num">9 → 9</p>
-  <h2>10만 홀더 진행 소식과 리플연구소 라이브 안내 받기</h2>
-  <button class="opt" data-v="받겠습니다" onclick="pickNews(this)"><span class="k">A</span><span>받겠습니다</span></button>
-  <button class="opt" data-v="받지 않겠습니다" onclick="pickNews(this)"><span class="k">B</span><span>받지 않겠습니다</span></button>
-  <p class="err" id="e9"></p>
-  <div class="btns"><button class="back" onclick="go(8)">←</button><button class="btn red" id="sendBtn" onclick="send()">참여 신청하기</button></div>
-</section>
-
-<section class="screen done" id="s10">
+<section class="screen done" id="s6">
   <div class="check">✓</div>
-  <h2 class="bh" style="font-size:27px">함께해 주셔서 감사합니다.<br><em style="font-style:normal;color:#f2cc4f">10만 양병의 한 사람이 되셨습니다.</em></h2>
-  <p class="endtxt">이제 네이버 카페 「김도준 투자연구소」로 오십시오.<br>가입인사 한 줄 남기시면 홀더끼리 정보를 나누며 10만 명까지 함께 세어 갑니다.<br><b>10만 홀더의 힘을 보여줍시다!</b></p>
+  <h2 class="bh" style="font-size:25px" id="doneTitle">10만 양병의 한 사람이 되셨습니다.</h2>
+  <div class="noBig" id="noBig"></div>
+  <p class="endtxt" id="doneTxt">번호를 캡처해 두세요. 10만 명까지 함께 세어 갑니다.<br><b>10만 홀더의 힘을 보여줍시다!</b></p>
   <p class="endtxt" id="roomDone" style="display:none;color:#f2cc4f">리플 손실 복구방은 남기신 번호로 리플연구소가 직접 연락드립니다.</p>
+  <div class="cafe">
+    <div class="t1">네이버 카페</div>
+    <div class="t2">이제 카페로 오십시오</div>
+    <div class="addr"><span>cafe.naver.com/kimdojunlab</span><button class="cp" onclick="copyCafe(this)">복사</button></div>
+    <a class="go" href="https://cafe.naver.com/kimdojunlab" target="_top" rel="noopener">카페로 가기</a>
+    <div class="s">가입인사 게시판에 「제 ○호입니다」 한 줄 남겨 주세요. 홀더끼리 정보를 나누는 곳입니다.</div>
+  </div>
   <div class="prog">
-    <div class="row"><span class="now">현재 참여 <b class="pc">-</b>명</span><span class="goal">목표 <b>10만 명</b></span></div>
+    <div class="row"><span class="now">현재 명부 <b class="pc">-</b>명</span><span class="goal">목표 <b>10만 명</b></span></div>
     <div class="bar"><i class="pbar"></i></div>
     <div class="xrp">모인 XRP 총 <b class="px">-</b>개</div>
   </div>
-  <div class="btns" style="width:100%"><button class="btn red" onclick="toCafe()">네이버 카페 가입하러 가기</button></div>
   <button class="ghost" onclick="toChannel()">리플연구소 유튜브 채널로 가기</button>
 </section>
 
-<section class="screen" id="s11">
-  <p class="num">1 → 2 · 라이브 신청</p>
-  <h2>방송 링크 받으실 휴대폰 번호 *</h2>
-  <p class="hint">11월 26일(목) 밤 8시 전에 이 번호로 방송 링크를 보내 드립니다.</p>
-  <input type="tel" id="lphone" maxlength="13" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel">
-  <p class="err" id="e11"></p>
-  <p class="enter">Enter ↵</p>
-  <div class="btns"><button class="back" onclick="go(0)">←</button><button class="btn" onclick="nextL1()">다음</button></div>
-</section>
-
-<section class="screen" id="s12">
-  <p class="num">2 → 2 · 라이브 신청</p>
-  <h2>개인정보 수집·이용에 동의해 주세요 *</h2>
-  <div class="policy">· 수집 항목: 휴대폰 번호
-· 목적: 「리플에 묻는다」 비공개 라이브 방송 링크 안내, 다음 라이브와 리플 커뮤니티 안내
-· 보유 기간: 목적 달성 후 또는 동의 철회 시 지체 없이 파기
-· 동의를 거부할 수 있으며, 거부하시면 방송 링크를 받으실 수 없습니다.
-· 연락처는 리플사를 포함한 제3자에게 제공하지 않습니다.
-
-· 투자 권유가 아니며, 투자 판단과 책임은 본인에게 있습니다.</div>
-  <p class="err" id="e12"></p>
-  <div class="btns"><button class="back" onclick="go(11)">←</button><button class="btn" id="lsendBtn" onclick="sendLive()">동의하고 신청</button></div>
-</section>
-
-<section class="screen done" id="s13">
-  <div class="check">✓</div>
-  <h2>라이브 신청 완료!</h2>
-  <p class="sub">11월 26일(목) 밤 8시 전에 방송 링크를 문자로 보내 드립니다.<br>모르는 번호라도 꼭 받아 주세요.</p>
-  <div class="btns" style="width:100%"><button class="btn red" onclick="startForm()">2차 공개서한도 참여하기</button></div>
-  <button class="ghost" onclick="toChannel()">리플연구소 채널로 가기</button>
-</section>
-
-<p class="foot">김도준 리플연구소<br>투자 권유가 아니며, 투자 판단과 책임은 본인에게 있습니다. 코인 투자는 원금 손실이 생길 수 있습니다.</p>
+<p class="foot">김도준 리플연구소<br>투자 권유가 아니며, 손실 복구나 수익을 약속하지 않습니다. 투자 판단과 책임은 본인에게 있습니다. 코인 투자는 원금 손실이 생길 수 있습니다.</p>
 </div>
 <script>
 window.FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbzBGrb-YYcU85JDV7csrU_S1dUXXtMwz2GA_yWGvnm91WhNDNjnlc2TmIb0oHmnrbs/exec";
 var ENDPOINT = window.FORM_ENDPOINT;
 var GOAL = 100000;
+var CAFE = "https://cafe.naver.com/kimdojunlab";
 var P = (function(){var q=new URLSearchParams(location.search);return {src:(q.get('src')||'').slice(0,40), test:q.get('test')==='1'};})();
-var S = {};
+var S = {letter:false, room:false, club:false, live:false};
 var cur = 0;
-var LIVE_END = new Date('2026-11-26T21:30:00+09:00').getTime();
 function $(id){ return document.getElementById(id); }
 function device(){ return /Mobi|Android|iPhone/i.test(navigator.userAgent) ? '모바일' : 'PC'; }
-function post(data, cb){
-  if (!ENDPOINT || ENDPOINT.indexOf('http') !== 0) { if (cb) cb({ok:false}); return; }
-  fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(data)})
-    .then(function(){ if (cb) cb({ok:true}); }).catch(function(){ if (cb) cb({ok:false}); });
-}
 function fmt(n){ return Number(n || 0).toLocaleString('ko-KR'); }
-function loadStats(){
-  if (!ENDPOINT || ENDPOINT.indexOf('http') !== 0) return;
-  var cb = '__rs' + Date.now(), s = document.createElement('script');
-  window[cb] = function(d){
-    try { if (d && d.ok) {
-      [].forEach.call(document.querySelectorAll('.pc'), function(x){ x.textContent = fmt(d.count); });
-      [].forEach.call(document.querySelectorAll('.px'), function(x){ x.textContent = fmt(d.xrp); });
-      var w = Math.max(1.5, Math.min(100, d.count / GOAL * 100));
-      [].forEach.call(document.querySelectorAll('.pbar'), function(x){ x.style.width = w + '%'; });
-    } } finally { try { delete window[cb]; } catch(e) { window[cb] = undefined; } s.remove(); }
-  };
-  s.src = ENDPOINT + '?callback=' + cb + '&t=' + Date.now();
-  s.onerror = function(){ s.remove(); };
+function jsonp(params, cb, ms){
+  var name = '__h' + Date.now() + Math.floor(Math.random()*1000), s = document.createElement('script'), done = false;
+  function fin(d){ if (done) return; done = true; try { delete window[name]; } catch(e) { window[name] = undefined; } s.remove(); cb(d); }
+  window[name] = function(d){ fin(d); };
+  var q = Object.keys(params).map(function(k){ return k + '=' + encodeURIComponent(params[k]); }).join('&');
+  s.src = ENDPOINT + '?' + q + (q ? '&' : '') + 'callback=' + name + '&t=' + Date.now();
+  s.onerror = function(){ fin(null); };
+  setTimeout(function(){ fin(null); }, ms || 20000);
   document.body.appendChild(s);
 }
+function loadStats(){
+  jsonp({}, function(d){
+    if (!d || !d.ok) return;
+    var c = d.holders != null ? d.holders : d.count, x = d.holderXrp != null ? d.holderXrp : d.xrp;
+    [].forEach.call(document.querySelectorAll('.pc'), function(e){ e.textContent = fmt(c); });
+    [].forEach.call(document.querySelectorAll('.px'), function(e){ e.textContent = fmt(x); });
+    var w = Math.max(1.5, Math.min(100, c / GOAL * 100));
+    [].forEach.call(document.querySelectorAll('.pbar'), function(e){ e.style.width = w + '%'; });
+  }, 15000);
+}
 function go(n){
-  $('s' + cur).classList.remove('on');
-  cur = n;
-  $('s' + n).classList.add('on');
-  var inForm = n >= 1 && n <= 9, inLive = n === 11 || n === 12;
-  $('bar').style.visibility = (inForm || inLive) ? 'visible' : 'hidden';
-  $('barfill').style.width = (inLive ? (n - 10) / 2 * 100 : n / 9 * 100) + '%';
-  var f = { 1: 'name', 2: 'email', 3: 'phone', 4: 'xrp', 11: 'lphone' }[n];
-  if (f) setTimeout(function(){ $(f).focus(); }, 250);
+  $('s' + cur).classList.remove('on'); cur = n; $('s' + n).classList.add('on');
+  var inForm = n >= 1 && n <= 5;
+  $('bar').style.visibility = inForm ? 'visible' : 'hidden';
+  $('barfill').style.width = (n / 5 * 100) + '%';
+  var f = {1:'phone', 2:'xrp'}[n]; if (f) setTimeout(function(){ $(f).focus(); }, 250);
   window.scrollTo(0, 0);
 }
 function startForm(){ go(1); }
-function next1(){
-  var v = $('name').value.trim();
-  if (v.length < 2) { $('e1').textContent = '성함을 2글자 이상 적어 주세요.'; return; }
-  $('e1').textContent = ''; S.name = v; go(2);
-}
-function next2(){
-  var v = $('email').value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { $('e2').textContent = '이메일 주소를 다시 확인해 주세요.'; return; }
-  $('e2').textContent = ''; S.email = v; go(3);
-}
-function fmtPhone(el){ el.addEventListener('input', function(){
-  var d = el.value.replace(/\D/g, '').slice(0, 11);
-  el.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3) + '-' + d.slice(3) : d.slice(0,3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
-}); }
-fmtPhone($('phone')); fmtPhone($('lphone'));
-function next3(){
-  var d = $('phone').value.replace(/\D/g, '');
-  if (!/^01[016789]\d{7,8}$/.test(d)) { $('e3').textContent = '휴대폰 번호를 다시 확인해 주세요.'; return; }
-  $('e3').textContent = ''; S.phone = d; go(4);
-}
+var pi = $('phone');
+pi.addEventListener('input', function(){ var d = pi.value.replace(/\D/g, '').slice(0, 11); pi.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3) + '-' + d.slice(3) : d.slice(0,3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4); });
+function next1(){ var d = pi.value.replace(/\D/g, ''); if (!/^01[016789]\d{7,8}$/.test(d)) { $('e1').textContent = '휴대폰 번호를 다시 확인해 주세요.'; return; } $('e1').textContent = ''; S.phone = d; go(2); }
 var xi = $('xrp');
 xi.addEventListener('input', function(){ var d = xi.value.replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 12); xi.value = d ? Number(d).toLocaleString('ko-KR') : ''; });
-function next4(){
-  var d = xi.value.replace(/\D/g, '');
-  if (d === '') { $('e4').textContent = '보유하신 XRP 수량을 숫자로 적어 주세요.'; return; }
-  if (Number(d) > 100000000000) { $('e4').textContent = '수량을 다시 확인해 주세요.'; return; }
-  $('e4').textContent = ''; S.xrp = Number(d); go(5);
-}
-function pickOrigin(b){
-  [].forEach.call(document.querySelectorAll('#s5 .opt'), function(x){ x.classList.remove('sel'); });
-  b.classList.add('sel'); S.origin = b.getAttribute('data-v'); $('n5').disabled = false;
-  setTimeout(function(){ if (cur === 5) next5(); }, 220);
-}
-function next5(){ if (!S.origin) { $('e5').textContent = '하나를 골라 주세요.'; return; } $('e5').textContent = ''; go(6); }
-function pickDup(b){ b.classList.toggle('sel'); S.dup = b.classList.contains('sel'); $('n6').disabled = !S.dup; if (S.dup) setTimeout(function(){ if (cur === 6 && S.dup) next6(); }, 260); }
-function next6(){ if (!S.dup) { $('e6').textContent = '확인란에 체크해 주세요.'; return; } $('e6').textContent = ''; go(7); }
-function toggleLetter(b){ b.classList.toggle('sel'); S.letter = b.classList.contains('sel') ? 'O' : 'X'; $('msg').style.display = S.letter === 'O' ? 'block' : 'none'; }
-function toggleRoom(b){ b.classList.toggle('sel'); S.room = b.classList.contains('sel'); $('lossBox').style.display = S.room ? 'block' : 'none'; if (!S.room) { S.loss = ''; [].forEach.call(document.querySelectorAll('#lossBox .opt'), function(x){ x.classList.remove('sel'); }); } }
+function next2(){ var d = xi.value.replace(/\D/g, ''); if (d === '') { $('e2').textContent = '보유하신 XRP 수량을 숫자로 적어 주세요.'; return; } if (Number(d) > 100000000000) { $('e2').textContent = '수량을 다시 확인해 주세요.'; return; } $('e2').textContent = ''; S.xrp = Number(d); go(3); }
+function pickOrigin(b){ [].forEach.call(document.querySelectorAll('#s3 .opt'), function(x){ x.classList.remove('sel'); }); b.classList.add('sel'); S.origin = b.getAttribute('data-v'); $('n3').disabled = false; setTimeout(function(){ if (cur === 3) next3(); }, 220); }
+function next3(){ if (!S.origin) { $('e3').textContent = '하나를 골라 주세요.'; return; } $('e3').textContent = ''; go(4); }
+function tog(b, k){ b.classList.toggle('sel'); S[k] = b.classList.contains('sel');
+  if (k === 'letter') $('letterBox').style.display = S.letter ? 'block' : 'none';
+  if (k === 'room') { $('lossBox').style.display = S.room ? 'block' : 'none'; if (!S.room) { S.loss = ''; [].forEach.call(document.querySelectorAll('#lossBox .opt'), function(x){ x.classList.remove('sel'); }); } } }
 function pickLoss(b){ [].forEach.call(document.querySelectorAll('#lossBox .opt'), function(x){ x.classList.remove('sel'); }); b.classList.add('sel'); S.loss = b.getAttribute('data-v'); }
-function next7(){ S.letter = S.letter || 'X'; S.msg = S.letter === 'O' ? $('msg').value.trim() : ''; go(8); }
-function pickAgree(b){
-  [].forEach.call(document.querySelectorAll('#s8 .opt'), function(x){ x.classList.remove('sel'); });
-  b.classList.add('sel'); S.agree = b.getAttribute('data-v');
-  if (S.agree === '동의함') { $('e8').textContent = ''; $('n8').disabled = false; setTimeout(function(){ if (cur === 8 && S.agree === '동의함') go(9); }, 220); }
-  else { $('n8').disabled = true; $('e8').textContent = '동의를 거부할 수 있으며, 거부하시면 참여 신청이 되지 않습니다.'; }
+function next4(){
+  if (S.letter) {
+    var nm = $('name').value.trim(), em = $('email').value.trim();
+    if (nm.length < 2) { $('e4').textContent = '2차 공개서한에는 성함이 필요합니다. 2글자 이상 적어 주세요.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { $('e4').textContent = '2차 공개서한에는 이메일이 필요합니다. 주소를 확인해 주세요.'; return; }
+    S.name = nm; S.email = em; S.msg = $('msg').value.trim();
+  }
+  $('e4').textContent = ''; go(5);
 }
-function next8(){ if (S.agree !== '동의함') return; go(9); }
-function pickNews(b){
-  var was = b.classList.contains('sel');
-  [].forEach.call(document.querySelectorAll('#s9 .opt'), function(x){ x.classList.remove('sel'); });
-  if (!was) b.classList.add('sel');
-  S.news = was ? '' : b.getAttribute('data-v');
-}
+function pickAgree(b){ [].forEach.call(document.querySelectorAll('#s5 .opt'), function(x){ x.classList.remove('sel'); }); b.classList.add('sel'); S.agree = b.getAttribute('data-v') === '동의함';
+  $('sendBtn').disabled = !S.agree; $('e5').textContent = S.agree ? '' : '동의를 거부할 수 있으며, 거부하시면 명부에 오르지 않습니다.'; }
 function send(){
-  var b = $('sendBtn'); b.disabled = true; b.textContent = '보내는 중...';
-  var OK_ORIGINS = ['유튜브 리플연구소','스레드','인스타그램','지인 소개','기타'];
-  var srcTag = [P.src || '직접', OK_ORIGINS.indexOf(S.origin) < 0 ? S.origin.replace('유튜브 주식차트 ','') : '', '서한' + (S.letter || 'X'), S.room ? '복구방O' : ''].filter(Boolean).join('·').slice(0, 40);
-  var data = {kind:'letter', name:S.name, email:S.email, phone:S.phone, xrp:S.xrp, origin:(OK_ORIGINS.indexOf(S.origin) < 0 ? '기타' : S.origin), dupCheck:!!S.dup, msg:S.msg || '', agree:S.agree, news:S.news || '', src:srcTag, test:P.test, device:device(), hp:$('hp').value};
-  post(data, function(r){
+  if (!S.agree) return;
+  var b = $('sendBtn'); b.disabled = true; b.textContent = '명부에 올리는 중...';
+  var data = {kind:'holder', phone:S.phone, xrp:S.xrp, origin:S.origin, agree:true, letter:!!S.letter, room:!!S.room, club:!!S.club, live:!!S.live,
+    news: S.live ? '받겠습니다' : '', name:S.letter ? S.name : '', email:S.letter ? S.email : '', msg:S.letter ? (S.msg || '') : '', loss:S.room ? (S.loss || '') : '',
+    src:P.src, test:P.test, device:device(), hp:$('hp').value};
+  jsonp({act:'holder', data: JSON.stringify(data)}, function(r){
     if (r && r.ok) {
-      var fin = function(){ $('roomDone').style.display = S.room ? 'block' : 'none'; go(10); setTimeout(loadStats, 2500); };
-      if (S.room) post({kind:'recovery', phone:S.phone, loss:S.loss || '', agree:true, src:srcTag, test:P.test, device:device(), hp:$('hp').value}, fin);
-      else fin();
-    }
-    else { b.disabled = false; b.textContent = '참여 신청하기'; $('e9').textContent = '잠시 후 다시 눌러 주세요.'; }
-  });
+      $('noBig').textContent = r.no ? ('제 ' + r.no + '호') : '';
+      if (r.again) { $('doneTitle').textContent = '이미 명부에 오르신 분입니다.'; $('doneTxt').innerHTML = '같은 번호의 원래 홀더 번호를 알려 드립니다. 이번에 고르신 항목은 함께 반영했습니다.<br><b>10만 홀더의 힘을 보여줍시다!</b>'; }
+      $('roomDone').style.display = S.room ? 'block' : 'none';
+      go(6); loadStats();
+    } else { b.disabled = false; b.textContent = '10만 홀더 명부에 오르기'; $('e5').textContent = '저장이 확인되지 않았습니다. 잠시 후 다시 눌러 주세요.'; }
+  }, 25000);
 }
-function startLive(){ go(11); }
-function nextL1(){
-  var d = $('lphone').value.replace(/\D/g, '');
-  if (!/^01[016789]\d{7,8}$/.test(d)) { $('e11').textContent = '휴대폰 번호를 다시 확인해 주세요.'; return; }
-  $('e11').textContent = ''; S.lphone = d; go(12);
-}
-function sendLive(){
-  var b = $('lsendBtn'); b.disabled = true; b.textContent = '보내는 중...';
-  post({kind:'live', phone:S.lphone, agree:true, src:P.src, test:P.test, hp:$('hp').value}, function(r){
-    if (r && r.ok) { go(13); }
-    else { b.disabled = false; b.textContent = '동의하고 신청'; $('e12').textContent = '잠시 후 다시 눌러 주세요.'; }
-  });
+function copyCafe(btn){
+  var t = 'https://cafe.naver.com/kimdojunlab', ok = function(){ btn.textContent = '복사됨'; setTimeout(function(){ btn.textContent = '복사'; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function(){ prompt('카페 주소', t); });
+  else prompt('카페 주소', t);
 }
 function toChannel(){ window.open('https://www.youtube.com/@xrp3016', '_top'); }
-function toCafe(){ window.open('https://cafe.naver.com/kimdojunlab', '_top'); }
-document.addEventListener('keydown', function(e){
-  if (e.key !== 'Enter' || e.isComposing) return;
-  if (cur === 1) next1(); else if (cur === 2) next2(); else if (cur === 3) next3(); else if (cur === 4) next4(); else if (cur === 11) nextL1();
-});
+document.addEventListener('keydown', function(e){ if (e.key !== 'Enter' || e.isComposing) return; if (cur === 1) next1(); else if (cur === 2) next2(); });
 loadStats();
 </script>
 </body></html>
